@@ -1,34 +1,17 @@
-# ACUS220 - Indexing System with BirdNET v3
-# Virtual Environment Dependencies (Python 3.10+)
+REQUISITOS
 
+# Instalar con:  pip install -r requirements.txt
 
-# Acoustic Inference and Recognition Framework
-
-birdnetlib>=0.17.0
-
-# Note: If using the native ONNX birdnet library:
-
-# birdnet>=0.3.0
-
-# GPU Inference Engine (CUDA Acceleration)
-
-# IMPORTANT: Do not install basic 'onnxruntime' simultaneously to avoid conflicts.
-
-onnxruntime-gpu>=1.18.0,<=1.21.0
-
-# Data Management, Structuring, and Parquet Export
-
-pandas>=2.0.0
-numpy>=1.24.0
-pyarrow>=14.0.0
-
-# NVIDIA Packages for CUDA/cuDNN DLL resolution on Windows (Pip Packages)
-
-nvidia-cublas-cu12
-nvidia-cudnn-cu12
-nvidia-cuda-runtime-cu12
-
-# Utilities and Audio Processing (Optional / Additional Support)
-
-soundfile>=0.12.1
-pydub>=0.25.1
+ 
+# --- Procesamiento de audio (scripts/birdnet-start.py) ---
+birdnet==1.1.1
+ 
+# Inferencia en GPU NVIDIA (CUDA 13). Los extras instalan también las DLL de
+# CUDA y cuDNN por pip (PIP TE QUIERO MUCHO)
+# IMPORTANTE: no instalar junto con el paquete "onnxruntime" (CPU): entran en conflicto.
+onnxruntime-gpu[cuda,cudnn]==1.31.1
+ 
+# --- Catálogo (scripts/catalogo_prueba.py) y exportación (scripts/consolidar_parquet.py) ---
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==25.0.1   # solo hace falta para consolidar_parquet.py
