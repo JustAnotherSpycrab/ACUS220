@@ -22,18 +22,17 @@ Los nombres de audio deben seguir `SITIO_AAAAMMDD_HHMMSS.wav`
 ## Requisitos!!!!!!!
 
 - Windows con GPU NVIDIA y driver reciente.
-- Python con un entorno virtual.
 - Instalación de dependencias (incluye las DLL de CUDA/cuDNN vía pip):
 
 ```
 pip install -r requirements.txt
 ```
 
-> Debe estar instalado `onnxruntime-gpu` y **no** `onnxruntime` (entran en conflicto).
+> Debe estar instalado `onnxruntime-gpu` y **no** `onnxruntime` (imbécil).
 
 ## Flujo de trabajo
 
-Ejecutar desde la carpeta del proyecto  siempre en este orden:
+Ejecutar desde la carpeta del proyecto  **siempre** en este orden:
 
 ```
 # 1. Inventario: registra qué audios existen
@@ -46,10 +45,9 @@ python scripts\birdnet-start.py
 python scripts\catalogo_prueba.py ingest
 ```
 
-Al agregar audios nuevos se repiten los mismos 3 pasos: cada uno trabaja solo
-con lo nuevo, sin duplicar.
+Al agregar audios nuevos se repiten los mismos 3 pasos!!!
 
-## Consultas
+## Comandos para el catalogo 
 
 ```
 python scripts\catalogo_prueba.py resumen
