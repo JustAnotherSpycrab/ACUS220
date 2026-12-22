@@ -2,12 +2,13 @@
 Catálogo de detecciones de BirdNET (SQLite).
 
 Comandos:
-    python catalogo.py scan    --audio-dir Z:\\audios        # inventario de los .wav (recursivo)
-    python catalogo.py ingest  --csv-dir  C:\\...\\output     # carga los CSV de birdnet-start.py
+    python catalogo.py scan                                 # inventario de los .wav de ./audio (recursivo)
+    python catalogo.py scan    --audio-dir Z:\\audios        # o de otra carpeta (p. ej. el NAS)
+    python catalogo.py ingest                               # carga los CSV de ./output
     python catalogo.py buscar  --especie "zorzal" --min-conf 0.6 --desde 2022-12-01
     python catalogo.py resumen
 
-Opciones comunes: --db RUTA (por defecto catalogo.db junto a este script).
+Opciones comunes: --db RUTA (por defecto catalogo.db en la carpeta del proyecto).
 
 Flujo: scan -> (birdnet-start.py genera CSV) -> ingest -> buscar.
 Todos los comandos son incrementales: se pueden repetir sin duplicar datos.
@@ -23,7 +24,16 @@ from datetime import datetime
 
 import pandas as pd
 
-DB_DEFECTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogo.db")
+def _carpeta_proyecto():
+    """Si este archivo está en una carpeta 'scripts', el proyecto es la carpeta de arriba."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(aqui) if os.path.basename(aqui).lower() == "scripts" else aqui
+
+
+BASE_DIR = _carpeta_proyecto()
+DB_DEFECTO = os.path.join(BASE_DIR, "catalogo.db")
+AUDIO_DIR_DEF = os.path.join(BASE_DIR, "audio")
+CSV_DIR_DEF = os.path.join(BASE_DIR, "output")
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS audios (
@@ -323,12 +333,12 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("scan", help="Inventario de audios (recursivo)")
-    p.add_argument("--audio-dir", required=True)
+    p.add_argument("--audio-dir", default=AUDIO_DIR_DEF, help="Por defecto: carpeta audio del proyecto")
     p.add_argument("--duracion", action="store_true", help="Lee la duración de cada WAV (más lento por red)")
     p.set_defaults(fn=cmd_scan)
 
     p = sub.add_parser("ingest", help="Carga los CSV de BirdNET a la base")
-    p.add_argument("--csv-dir", required=True)
+    p.add_argument("--csv-dir", default=CSV_DIR_DEF, help="Por defecto: carpeta output del proyecto")
     p.set_defaults(fn=cmd_ingest)
 
     p = sub.add_parser("buscar", help="Consulta detecciones")
